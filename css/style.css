@@ -1,0 +1,646 @@
+/* =================================================================
+   Dizaino sistema (Paimta tiesiai iš admin.css vientisumui)
+================================================================= */
+:root {
+    --bg: #f5f3ee;
+    --panel: #ffffff;
+    --soft: #f3efe8;
+    --soft-2: #ebe3d7;
+    --line: #e5ddd0;
+    --text: #1d1d1d;
+    --muted: #7d766e;
+    --primary: #b89c72;
+    --focus-ring: 0 0 0 3px rgba(184, 156, 114, 0.25);
+    --shadow-sm: 0 8px 24px rgba(0,0,0,0.04);
+    --shadow-md: 0 18px 40px rgba(0,0,0,0.06);
+    --transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    
+    --r-md: 12px;
+    --r-xl: 20px;
+    --r-pill: 99px;
+}
+
+body.dark-theme {
+    --bg: #121212;
+    --panel: #1e1e1e;
+    --soft: #2c2c2c;
+    --soft-2: #3a3a3a;
+    --line: #333333;
+    --text: #f5f3ee;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =================================================================
+   HEADER & NAVIGACIJA (Logo kairėje, nuorodos dešinėje)
+================================================================= */
+.studio-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(245, 243, 238, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s;
+}
+
+body.dark-theme .studio-topbar {
+    background: rgba(18, 18, 18, 0.85);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 15px;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.main-nav a:hover, .main-nav a.active {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.theme-btn {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.theme-btn:hover {
+    background: var(--soft-2);
+}
+
+/* =================================================================
+   HERO SEKCIJA
+================================================================= */
+.hero-section {
+    padding: 120px 20px;
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    background: var(--soft-2);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* Mygtukų stiliai iš admin panelės */
+.btn {
+    padding: 12px 28px;
+    border-radius: var(--r-md);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+    background: var(--soft);
+}
+
+/* =================================================================
+   BENDRI SEKCIJŲ STILIAI & GALERIJA
+================================================================= */
+.work-section, .reviews-section, .contact-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--muted);
+}
+
+/* Filtrai */
+.filters-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.category-filter {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 18px;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.category-filter:hover, .category-filter.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+/* Galerijos tinklelis */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 68%;
+    background: var(--soft);
+}
+
+.image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ongoing-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(29, 29, 29, 0.85);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-card-details {
+    padding: 20px;
+}
+
+.project-card-details h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =================================================================
+   FORMOS IR ATSILIEPIMAI
+================================================================= */
+.reviews-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--panel);
+    padding: 40px;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+}
+
+.modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.modern-form input, .modern-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.modern-form input:focus, .modern-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--panel);
+    box-shadow: var(--focus-ring);
+}
+
+.select-project-trigger {
+    width: 100%;
+    justify-content: flex-start !important;
+    padding: 14px 16px !important;
+    font-weight: 500 !important;
+}
+
+.selected-project-preview {
+    margin-top: 10px;
+    display: none;
+}
+
+.selected-project-badge {
+    background: var(--soft-2);
+    border: 1px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.clear-selected-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+/* =================================================================
+   KONTAKTŲ GRID
+================================================================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+}
+
+.contact-form-card, .contact-info-card {
+    background: var(--panel);
+    padding: 40px;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+}
+
+.file-upload-zone {
+    border: 2px dashed var(--line);
+    background: var(--soft);
+    padding: 20px;
+    border-radius: var(--r-md);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-zone:hover {
+    border-color: var(--primary);
+}
+
+.file-upload-zone input {
+    display: none;
+}
+
+.info-details {
+    margin-bottom: 30px;
+}
+
+.info-details h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.info-details p {
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.map-wrapper {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+
+/* =================================================================
+   PROJEKTŲ PASIRINKIMO MODALAS (Window on top)
+================================================================= */
+.project-picker-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.project-picker-modal.active {
+    display: flex;
+}
+
+.picker-modal-content {
+    background: var(--panel);
+    width: min(700px, 100%);
+    max-height: 80vh;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.picker-modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-picker-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.picker-filters {
+    padding: 15px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--soft);
+}
+
+.picker-filter-btn {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.picker-filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.picker-grid {
+    padding: 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.picker-card {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.picker-card:hover {
+    border-color: var(--primary);
+    transform: scale(1.02);
+}
+
+.picker-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.picker-card-info {
+    padding: 10px;
+}
+
+.picker-card-info h4 {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.picker-card-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* FOOTERIS */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+/* =================================================================
+   RESPONSIVE
+================================================================= */
+@media (max-width: 768px) {
+    .studio-topbar { padding: 15px 20px; }
+    .nav-container { gap: 15px; }
+    .main-nav { display: none; } /* Mobiliuoju paslėptų, vėliau galima pritaikyti burger meniu */
+    .hero-content h1 { font-size: 32px; }
+    .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* =================================================================
+   iOS STILIAUS TEMOS JUNGTUKAS
+================================================================= */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 50px;
+    text-align: right;
+    transition: var(--transition);
+}
+
+.ios-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.ios-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ios-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--muted);
+    transition: .3s;
+    border-radius: 34px;
+}
+
+.ios-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--panel);
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Kai jungtukas aktyvus (Tamsi tema) */
+input:checked + .ios-slider {
+    background-color: var(--text); 
+}
+
+input:checked + .ios-slider:before {
+    transform: translateX(22px);
+    background-color: var(--bg);
+}

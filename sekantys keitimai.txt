@@ -1,0 +1,15 @@
+🔥 KAS BUS VĖLIAU LABAI LENGVA
+
+Po šitos architektūros:
+
+auth login
+cloud upload
+image compression
+webp convert
+AI categorization
+analytics
+search
+tags
+favorites
+
+galėsime pridėti neperrašydami sistemos.

@@ -1,0 +1,34 @@
+{
+    "before": [
+        "before-1.webp",
+        "before-2.webp",
+        "before-3.webp",
+        "before-4.webp",
+        "before-5.webp",
+        "before-6.webp",
+        "before-7.webp"
+    ],
+    "after": [
+        "after-1.webp",
+        "after-2.webp",
+        "after-3.webp",
+        "after-4.webp",
+        "after-5.webp"
+    ],
+    "all_before": [
+        "before-1.webp",
+        "before-2.webp",
+        "before-3.webp",
+        "before-4.webp",
+        "before-5.webp",
+        "before-6.webp",
+        "before-7.webp"
+    ],
+    "all_after": [
+        "after-1.webp",
+        "after-2.webp",
+        "after-3.webp",
+        "after-4.webp",
+        "after-5.webp"
+    ]
+}

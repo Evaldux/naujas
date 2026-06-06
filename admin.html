@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+    Projektų administravimas
+</title>
+
+<!-- FONTS -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+/>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+/>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+/>
+
+<!-- CSS -->
+
+<link rel="stylesheet" href="css/admin.css?v=999" />
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<div class="admin-app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+            Taisykla Admin
+        </div>
+
+        <!-- CATEGORIES -->
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-label">
+                Kategorijos
+            </div>
+
+            <div
+                class="category-filters"
+                id="categoryFilters"
+            >
+            </div>
+
+        </div>
+
+        <!-- PROJECTS -->
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-label">
+                Projektai
+            </div>
+
+            <div
+                class="sidebar-projects"
+                id="sidebarProjects"
+            >
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main-content">
+
+        <!-- =====================================================
+             TOPBAR
+        ===================================================== -->
+
+       <header class="topbar">
+    <div>
+        <h1>Projektų valdymas</h1>
+        <p>Įkelkite, redaguokite ir tvarkykite projektus</p>
+    </div>
+
+    <div class="topbar-actions" style="display: flex; gap: 16px; align-items: center;">
+        <div class="theme-switch-wrapper">
+            <span id="themeLabel" class="theme-label" style="margin-right: 8px;">Šviesi</span>
+            <label class="ios-switch">
+                <input type="checkbox" id="themeToggleCheckbox">
+                <span class="ios-slider"></span>
+            </label>
+        </div>
+        <button class="add-project-btn" id="openCreateModal">+</button>
+    </div>
+</header>
+
+        <!-- =====================================================
+             PROJECT GRID
+        ===================================================== -->
+
+        <section
+            class="projects-grid"
+            id="projectsGrid"
+        >
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="projectModal"
+>
+
+    <div class="modal-box">
+
+        <!-- =====================================================
+             HEADER
+        ===================================================== -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <div class="modal-kicker">
+                    PROJEKTAS
+                </div>
+
+                <h2 id="modalTitle">
+                    Naujas projektas
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+             FORM
+        ===================================================== -->
+
+        <form
+            id="projectForm"
+            class="project-form"
+        >
+
+            <!-- EDIT FOLDER -->
+
+            <input
+                type="hidden"
+                id="editFolder"
+            />
+
+            <!-- =====================================================
+                 TITLE
+            ===================================================== -->
+
+            <div class="form-group">
+
+                <label>
+                    Projekto pavadinimas
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    required
+                />
+
+            </div>
+
+            <!-- =====================================================
+                 DESCRIPTION
+            ===================================================== -->
+
+            <div class="form-group">
+
+                <label>
+                    Aprašymas
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+            <!-- =====================================================
+                 CATEGORY
+            ===================================================== -->
+
+            <div class="form-row">
+
+                <!-- EXISTING -->
+
+                <div class="form-group">
+
+                    <label>
+                        Kategorija
+                    </label>
+
+                    <select id="category">
+                    </select>
+
+                </div>
+
+                <!-- NEW -->
+
+                <div class="form-group">
+
+                    <label>
+                        Nauja kategorija
+                    </label>
+
+                    <input
+                        type="text"
+                        id="newCategory"
+                        placeholder="Pvz: sofos"
+                    />
+
+                </div>
+
+            </div>
+
+            <!-- =====================================================
+                 BEFORE IMAGES
+            ===================================================== -->
+
+            <div class="upload-section">
+
+                <div class="upload-title">
+                    PRIEŠ nuotraukos
+                </div>
+
+                <!-- DROPZONE -->
+
+                <label
+                    class="upload-dropzone"
+                    id="beforeDropzone"
+                >
+
+                    <input
+                        type="file"
+                        id="beforeImages"
+                        multiple
+                        accept="image/*"
+                    />
+
+                    <div class="dropzone-content">
+
+                        <div class="dropzone-icon">
+                            ↑
+                        </div>
+
+                        <div class="dropzone-text">
+                            Tempkite failus arba spauskite
+                        </div>
+
+                        <div class="dropzone-subtext">
+                            JPG, PNG, WEBP
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <!-- PREVIEW -->
+
+                <div
+                    class="image-manager"
+                    id="beforePreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- =====================================================
+                 AFTER IMAGES
+            ===================================================== -->
+
+            <div class="upload-section">
+
+                <div class="upload-title">
+                    PO nuotraukos
+                </div>
+
+                <!-- DROPZONE -->
+
+                <label
+                    class="upload-dropzone"
+                    id="afterDropzone"
+                >
+
+                    <input
+                        type="file"
+                        id="afterImages"
+                        multiple
+                        accept="image/*"
+                    />
+
+                    <div class="dropzone-content">
+
+                        <div class="dropzone-icon">
+                            ↑
+                        </div>
+
+                        <div class="dropzone-text">
+                            Tempkite failus arba spauskite
+                        </div>
+
+                        <div class="dropzone-subtext">
+                            JPG, PNG, WEBP
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <!-- PREVIEW -->
+
+                <div
+                    class="image-manager"
+                    id="afterPreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- =====================================================
+                 FOOTER
+            ===================================================== -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="deleteProjectBtn"
+                >
+                    Ištrinti
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Išsaugoti projektą
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     UPLOAD PROGRESS
+===================================================== -->
+
+<div
+    class="upload-progress"
+    id="uploadProgress"
+>
+
+    <div class="upload-progress-bar">
+
+        <div
+            class="upload-progress-fill"
+            id="progressFill"
+        ></div>
+
+    </div>
+
+    <div
+        class="upload-progress-text"
+        id="progressText"
+    >
+        Įkeliama...
+    </div>
+
+</div>
+
+<!-- =====================================================
+     LIGHTBOX
+===================================================== -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+>
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+    >
+        ×
+    </button>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt=""
+    />
+
+</div>
+
+<!-- =====================================================
+     SORTABLE
+===================================================== -->
+
+<script src="js/vendor/Sortable.min.js"></script>
+
+<!-- =====================================================
+     ADMIN JS
+===================================================== -->
+
+<script src="js/admin.js?v=123"></script>
+
+</body>
+</html>

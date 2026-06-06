@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taisykla Kaunas | Restauravimas ir taisymas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="studio-topbar">
+        <a href="index.html" class="logo">Taisykla Kaunas</a>
+        <div class="nav-container">
+            <nav class="main-nav">
+                <a href="index.html" class="active">Pradžia</a>
+                <a href="paslaugos.html">Paslaugos</a>
+                <a href="galerija.html">Darbai</a>
+                <a href="#kontaktai">Kontaktai</a>
+            </nav>
+            <div class="theme-switch-wrapper">
+    <span id="themeLabel" class="theme-label">Šviesi</span>
+    <label class="ios-switch">
+        <input type="checkbox" id="themeToggleCheckbox">
+        <span class="ios-slider"></span>
+    </label>
+</div>
+        </div>
+    </header>
+
+    <main class="studio-main">
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge">Meistrų kokybė Kaune</span>
+                <h1>Drabužių taisymas bei baldų restauravimas.</h1>
+                <p>Sugrąžiname jūsų mylimiems daiktams pirminę išvaizdą ir funkcionalumą. Dirbame kruopščiai, kokybiškai ir naudojame tik patikimas medžiagas.</p>
+                <div class="hero-buttons">
+                    <a href="#kontaktai" class="btn btn-primary">Užsakyti paslaugą</a>
+                    <a href="#darbai" class="btn btn-secondary">Mūsų darbai</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="darbai" class="work-section">
+            <div class="section-header">
+                <h2>Mūsų atlikti ir vykdomi projektai</h2>
+                <p>Filtruokite darbus pagal kategorijas</p>
+            </div>
+            
+            <div id="categoryFilters" class="filters-container"></div>
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="reviews-wrapper">
+                <div class="section-header">
+                    <h2>Palikite atsiliepimą</h2>
+                    <p>Pasidalykite savo patirtimi su kitais klientais</p>
+                </div>
+                
+                <form id="reviewForm" class="modern-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="text" id="reviewerName" placeholder="Jūsų vardas" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="hidden" id="selectedProjectId" name="project_id">
+                        <button type="button" id="selectProjectBtn" class="btn btn-secondary select-project-trigger">
+                            📂 Pasirinkti atliktą projektą...
+                        </button>
+                        <div id="selectedProjectPreview" class="selected-project-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="reviewText" rows="4" placeholder="Jūsų atsiliepimas apie atliktą darbą..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Siųsti atsiliepimą</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="kontaktai" class="contact-section">
+            <div class="contact-grid">
+                
+                <div class="contact-form-card">
+                    <h2>Turite klausimų?</h2>
+                    <p>Atsiųskite užklausą arba prisegite taisytino daikto nuotraukas kainos įvertinimui.</p>
+                    
+                    <form id="contactForm" class="modern-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <input type="text" placeholder="Jūsų vardas" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="El. paštas arba telefonas" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Aprašykite, kokios paslaugos ar taisymo reikėtų..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="file-upload-zone">
+                                <input type="file" accept="image/*" multiple>
+                                <span>📎 Prisegti nuotraukas vizualiam vertinimui</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Siųsti užklausą</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="info-details">
+                        <h3>Mūsų dirbtuvės</h3>
+                        <p>📍 Baltijos g. 87a-2, Kaunas</p>
+                        <p>📞 +370 600 00000</p>
+                        <p>✉️ info@taisyklakaunas.lt</p>
+                    </div>
+                    <div class="map-wrapper">
+                        <iframe src="https://www.google.com/maps/embed?pb=" width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="projectPickerModal" class="project-picker-modal">
+        <div class="picker-modal-content">
+            <div class="picker-modal-header">
+                <h3>Pasirinkite savo projektą</h3>
+                <button type="button" class="close-picker-btn" onclick="closeProjectPicker()">&times;</button>
+            </div>
+            <div id="pickerFilters" class="picker-filters"></div>
+            <div id="pickerGrid" class="picker-grid"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Taisykla Kaunas • Viskas sukurta pagal aukščiausius standartus.</p>
+    </footer>
+
+    <script src="js/gallery.js"></script>
+</body>
+</html>

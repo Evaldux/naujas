@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Darbų galerija | Taisykla Kaunas</title>
+
+    <meta
+        name="description"
+        content="Mūsų atlikti baldų restauravimo ir taisymo darbai."
+    />
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     STUDIO APP
+===================================================== -->
+
+<div class="studio-app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="studio-sidebar">
+
+        <!-- LOGO -->
+        <div class="sidebar-logo">
+            Taisykla Kaunas
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="sidebar-group">
+
+            <div class="sidebar-label">
+                Navigacija
+            </div>
+
+            <a href="index.html" class="sidebar-item">
+                Pradžia
+            </a>
+
+            <a href="paslaugos.html" class="sidebar-item">
+                Paslaugos
+            </a>
+
+            <a href="galerija.html" class="sidebar-item active">
+                Darbai
+            </a>
+
+            <a href="kontaktai.html" class="sidebar-item">
+                Kontaktai
+            </a>
+
+        </div>
+
+        <!-- PROJECT LIST -->
+        <div class="sidebar-group">
+
+            <div class="sidebar-label">
+                Projektai
+            </div>
+
+            <div id="projectSidebarList">
+                <!-- JS -->
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="studio-main">
+
+        <!-- =====================================================
+             TOPBAR
+        ===================================================== -->
+
+        <header class="studio-topbar">
+
+            <div class="topbar-title">
+
+                <h1>
+                    Baldų restauravimo galerija
+                </h1>
+
+                <p id="projectCount">
+                    Kraunama projektai...
+                </p>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="btn-row">
+
+                <button class="btn btn-primary">
+                    Naujas projektas
+                </button>
+
+                <button class="btn btn-secondary">
+                    Filtrai
+                </button>
+
+                <button class="btn btn-secondary">
+                    Export
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================================
+             FILTER BAR
+        ===================================================== -->
+
+        <section class="studio-toolbar">
+
+            <div class="filter-row">
+
+                <div class="filter-pill active">
+                    Visi
+                </div>
+
+                <div class="filter-pill">
+                    Sofos
+                </div>
+
+                <div class="filter-pill">
+                    Kėdės
+                </div>
+
+                <div class="filter-pill">
+                    Foteliai
+                </div>
+
+                <div class="filter-pill">
+                    Interjeras
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             WORKSPACE
+        ===================================================== -->
+
+        <section class="studio-canvas">
+
+            <!-- =========================================
+                 LEFT PANEL
+            ========================================== -->
+
+            <div class="canvas-panel">
+
+                <div class="panel-header">
+                    PROJEKTAI
+                </div>
+
+                <div class="panel-content">
+
+                    <div
+                        class="image-grid"
+                        id="projects-container"
+                    >
+                        <!-- JS GENERATES -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =========================================
+                 RIGHT PANEL
+            ========================================== -->
+
+            <div class="canvas-panel preview-panel">
+
+                <div class="panel-header">
+                    PERŽIŪRA
+                </div>
+
+                <div class="panel-content">
+
+                    <!-- LIVE PREVIEW -->
+                    <div
+                        class="preview-stage"
+                        id="previewStage"
+                    >
+
+                        <!-- EMPTY STATE -->
+                        <div class="preview-empty">
+
+                            <h2>
+                                Pasirinkite projektą
+                            </h2>
+
+                            <p>
+                                Spauskite ant projekto kortelės
+                                kairėje pusėje.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="mobile-overlay"></div>
+
+<!-- =====================================================
+     LOADER
+===================================================== -->
+
+<div class="page-loader" id="pageLoader">
+    <div class="loader-dot"></div>
+</div>
+
+<!-- =====================================================
+     SCRIPT
+===================================================== -->
+
+<script src="js/gallery.js"></script>
+
+</body>
+</html>
